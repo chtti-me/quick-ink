@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+ <application android:label="隨手箋" android:icon="@drawable/icon" android:theme="@style/InkTheme" android:allowBackup="false">
+  <activity android:name=".Entry" android:exported="true" android:taskAffinity="" android:noHistory="true" android:excludeFromRecents="true" android:theme="@android:style/Theme.NoDisplay">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+  <activity android:name=".Pad" android:exported="true" android:launchMode="singleTask">
+   <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="image/*"/></intent-filter>
+  </activity>
+  <provider android:name=".SharedImage" android:authorities="tw.local.quickink.images" android:exported="false" android:grantUriPermissions="true"/>
+ </application>
+</manifest>
